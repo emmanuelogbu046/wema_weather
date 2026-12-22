@@ -36,13 +36,15 @@ def database_conn_string(
     available_drivers = pyodbc.drivers()
     drivers = [d for d in available_drivers if "SQL Server" in d or "ODBC Driver" in d]
     drivers.sort(reverse=True)
-    driver = drivers[0]
+    
 
-    if driver is None:
+    if drivers is None:
         raise RuntimeError(
             "No supported SQL Server ODBC driver found. "
             "Please install ODBC Driver 17 or 18."
         )
+    
+    driver = drivers[0]
 
     # Build connection string
     conn_str = (
